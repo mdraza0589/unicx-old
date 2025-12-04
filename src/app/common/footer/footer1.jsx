@@ -34,9 +34,10 @@ function Footer1() {
                             <div className="col-lg-3 col-md-12">
                                 <div className="widget widget_about">
                                     <div className="logo-footer clearfix">
-                                        <NavLink to={publicUser.HOME1}><JobZImage id="skin_footer_dark_logo" src="images/Logo_UniCX_Animation.gif" alt="" /></NavLink>
+                                        <NavLink to={publicUser.HOME1}><JobZImage id="skin_footer_dark_logo" src="/assets/images/skins-logo/logo-skin-6-ftr.png" alt="" /></NavLink>
+                                        <div className="image-text">Start . Grow . Scale</div>
                                     </div>
-                                    <p>Many desktop publishing packages and web page editors now.</p>
+                                    <p className="company-title-footer">UniConsultX Solutions Private Limited</p>
                                     <ul className="ftr-list">
                                         <li><p><span>Address :</span> 702, 7th Floor, Shagun Arcade, AB Road, Vijay Nagar Square, Indore, Madhya Pradesh, 452010, India. </p></li>
                                         <li><p><span>Email :</span>hello@unicx.in</p></li>
@@ -87,6 +88,7 @@ function Footer1() {
                                                 <li><NavLink to={publicUser.pages.ABOUT}>About us</NavLink></li>
                                                 <li><NavLink to={publicUser.jobs.GRID}>Jobs</NavLink></li>
                                                 <li><NavLink to={publicUser.employer.LIST}>Employer</NavLink></li>
+                                                <li><NavLink to={publicUser.pages.CHARTS1}>second</NavLink></li>
                                             </ul>
                                         </div>
                                     </div>
@@ -94,17 +96,23 @@ function Footer1() {
                             </div>
                         </div>
                     </div>
+
+
                     {/* FOOTER COPYRIGHT */}
+
+
                     <div className="footer-bottom">
                         <div className="footer-bottom-info">
                             <div className="footer-copy-right">
                                 <span className="copyrights-text">Copyright © 2025 by Unicx All Rights Reserved.</span>
                             </div>
                             <ul className="social-icons">
-                                <li><a href="https://www.facebook.com/" className="fab fa-facebook-f" /></li>
-                                <li><a href="https://www.twitter.com/" className="fab fa-twitter" /></li>
-                                <li><a href="https://www.instagram.com/" className="fab fa-instagram" /></li>
-                                <li><a href="https://www.youtube.com/" className="fab fa-youtube" /></li>
+                                <li><a target="_blank" href="https://g.page/r/CQ9HZC1YG1jaEAE/review" className="fab fa-google" /></li>
+                                {/* <li><a target="_blank" href="https://www.facebook.com/" className="fab fa-facebook-f" /></li> */}
+                                <li><a target="_blank" href="https://x.com/UniConsultX" className="fab fa-twitter" /></li>
+                                <li><a target="_blank" href="https://www.instagram.com/unicx.in/" className="fab fa-instagram" /></li>
+                                <li><a target="_blank" href="https://in.linkedin.com/company/uniconsultx" className="fab fa-linkedin" /></li>
+                                <li><a target="_blank" href="http://www.youtube.com/@uniconsultx" className="fab fa-youtube" /></li>
                             </ul>
                         </div>
                     </div>
@@ -115,3 +123,4 @@ function Footer1() {
 }
 
 export default Footer1;
+

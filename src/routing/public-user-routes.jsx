@@ -41,6 +41,11 @@ import ComingSoonPage from "../app/pannels/public-user/components/pages/coming-s
 import LoginPage from "../app/pannels/public-user/components/pages/login";
 import AfterLoginPage from "../app/pannels/public-user/components/pages/after-login";
 import IconsPage from "../app/pannels/public-user/components/pages/icons";
+import TestPage1 from "../app/pannels/public-user/components/pages/testPage1";
+import TestPage2 from "../app/pannels/public-user/components/pages/testPage2";
+import TestPage3 from "../app/pannels/public-user/components/pages/testPage3";
+import TestPage4 from "../app/pannels/public-user/components/pages/testPage4";
+import TestPage5 from "../app/pannels/public-user/components/pages/testPage5";
 
 import CandidateGridPage from "../app/pannels/public-user/components/candidates/can-grid";
 import CandidateListPage from "../app/pannels/public-user/components/candidates/can-list";
@@ -52,9 +57,12 @@ import BlogGrid2Page from "../app/pannels/public-user/components/blogs/blogs-gri
 import BlogGrid3Page from "../app/pannels/public-user/components/blogs/blogs-grid3";
 import BlogListPage from "../app/pannels/public-user/components/blogs/blogs-list";
 import BlogDetailPage from "../app/pannels/public-user/components/blogs/blog-detail";
+import BlogDetailsPage from '../app/pannels/public-user/components/blogs/blog-details';
 
 function PublicUserRoutes() {
+
     return (
+
         <Routes>
             <Route path={publicUser.INITIAL} element={<Home1Page />} />
             <Route path={publicUser.HOME1} element={<Home1Page />} />
@@ -95,6 +103,11 @@ function PublicUserRoutes() {
             <Route path={publicUser.pages.LOGIN} element={<LoginPage />} />
             <Route path={publicUser.pages.AFTER_LOGIN} element={<AfterLoginPage />} />
             <Route path={publicUser.pages.ICONS} element={<IconsPage />} />
+            <Route path={publicUser.pages.TestPage1} element={< TestPage1/>} />
+            <Route path={publicUser.pages.TestPage2} element={< TestPage2/>} />
+            <Route path={publicUser.pages.TestPage3} element={< TestPage3/>} />
+            <Route path={publicUser.pages.TestPage4} element={< TestPage4/>} />
+            <Route path={publicUser.pages.TestPage5} element={< TestPage5/>} />
             <Route path={publicUser.candidate.GRID} element={<CandidateGridPage />} />
             <Route path={publicUser.candidate.LIST} element={<CandidateListPage />} />
             <Route path={publicUser.candidate.DETAIL1} element={<CandidateDetail1Page />} />
@@ -103,10 +116,21 @@ function PublicUserRoutes() {
             <Route path={publicUser.blog.GRID2} element={<BlogGrid2Page />} />
             <Route path={publicUser.blog.GRID3} element={<BlogGrid3Page />} />
             <Route path={publicUser.blog.LIST} element={<BlogListPage />} />
+            <Route path={publicUser.blog.LIST} element={<BlogListPage />} />
+            
+            {/* Existing Blog Detail Route */}
             <Route path={publicUser.blog.DETAIL} element={<BlogDetailPage />} />
+            {/* New Route for Case Study Detail Page */}
+            <Route path={publicUser.blog.DETAIL + "/:id"} element={<BlogDetailPage />} />
+
+            <Route path={publicUser.blog.DETAILS} element={<BlogDetailsPage />} />
+            {/* New Route for blogs Detail Page */}
+            <Route path={publicUser.blog.DETAILS + "/:id"} element={<BlogDetailsPage />} />
+
+
+            
             <Route path="*" element={<Error404Page />} />
         </Routes>
     )
 }
-
 export default PublicUserRoutes;

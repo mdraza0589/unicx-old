@@ -1,7 +1,9 @@
 import SectionFaqGeneral from "../../sections/faq/section-faq-general";
-import SectionFaqJobs from "../../sections/faq/section-faq-jobs";
-import SectionFaqPayments from "../../sections/faq/section-faq-payment";
-import SectionFaqReturn from "../../sections/faq/section-faq-return";
+import SectionFaqTrademark from "../../sections/faq/section-faq-Trademark";
+import SectionFaqCompany from "../../sections/faq/section-faq-Company";
+import SectionFaqDigital from "../../sections/faq/section-faq-Digital";
+import SectionFaqGST from "../../sections/faq/section-faq-GST";
+import SectionFaqStartup from "../../sections/faq/section-faq-Startup";
 
 function FaqPage() {
     return (
@@ -15,13 +17,19 @@ function FaqPage() {
                                     <button className="nav-link active" data-bs-toggle="tab" data-bs-target="#General" type="button" role="tab">General</button>
                                 </li>
                                 <li className="nav-item" role="presentation">
-                                    <button className="nav-link" data-bs-toggle="tab" data-bs-target="#Jobs" type="button" role="tab" aria-controls="Jobs">Jobs</button>
+                                    <button className="nav-link" data-bs-toggle="tab" data-bs-target="#Trademark" type="button" role="tab" aria-controls="Trademark">Trademark</button>
                                 </li>
                                 <li className="nav-item" role="presentation">
-                                    <button className="nav-link" data-bs-toggle="tab" data-bs-target="#Payment" type="button" role="tab" aria-controls="Payment">Payment</button>
+                                    <button className="nav-link" data-bs-toggle="tab" data-bs-target="#Company" type="button" role="tab" aria-controls="Company">Company</button>
                                 </li>
                                 <li className="nav-item" role="presentation">
-                                    <button className="nav-link" data-bs-toggle="tab" data-bs-target="#Return" type="button" role="tab" aria-controls="Return">Return</button>
+                                    <button className="nav-link" data-bs-toggle="tab" data-bs-target="#Digital" type="button" role="tab" aria-controls="Digital">Digital</button>
+                                </li>
+                                <li className="nav-item" role="presentation">
+                                    <button className="nav-link" data-bs-toggle="tab" data-bs-target="#Startup" type="button" role="tab" aria-controls="Startup">Startup</button>
+                                </li>
+                                <li className="nav-item" role="presentation">
+                                    <button className="nav-link" data-bs-toggle="tab" data-bs-target="#GST" type="button" role="tab" aria-controls="GST">GST</button>
                                 </li>
                             </ul>
                             <div className="tab-content" id="myTabContent">
@@ -30,16 +38,22 @@ function FaqPage() {
                                     <SectionFaqGeneral />
                                 </div>
                                 {/*Tabs content two*/}
-                                <div className="tab-pane fade" id="Jobs" role="tabpanel">
-                                    <SectionFaqJobs />
+                                <div className="tab-pane fade" id="Trademark" role="tabpanel">
+                                    <SectionFaqTrademark />
                                 </div>
                                 {/*Tabs content three*/}
-                                <div className="tab-pane fade" id="Payment" role="tabpanel">
-                                    <SectionFaqPayments />
+                                <div className="tab-pane fade" id="Company" role="tabpanel">
+                                    <SectionFaqCompany />
                                 </div>
                                 {/*Tabs content Four*/}
-                                <div className="tab-pane fade" id="Return" role="tabpanel">
-                                    <SectionFaqReturn />
+                                <div className="tab-pane fade" id="Digital" role="tabpanel">
+                                    <SectionFaqDigital />
+                                </div>
+                                <div className="tab-pane fade" id="Startup" role="tabpanel">
+                                    <SectionFaqStartup />
+                                </div>
+                                <div className="tab-pane fade" id="GST" role="tabpanel">
+                                    <SectionFaqGST />
                                 </div>
                             </div>
                         </div>

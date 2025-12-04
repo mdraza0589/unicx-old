@@ -1,19 +1,75 @@
-import { useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, useParams } from "react-router-dom"; // Import useParams
 import { loadScript } from "../../../../../globals/constants";
 import { publicUser } from "../../../../../globals/route-names";
 import JobZImage from "../../../../common/jobz-img";
 import SectionBlogsSidebar from "../../sections/blogs/sidebar/section-blogs-sidebar";
+import { getCaseStudyById } from "../../../../../api"; // Import getCaseStudyById
 
 function BlogDetailPage() {
+    const { id } = useParams(); // Get the ID from the URL parameters
+    const [caseStudy, setCaseStudy] = useState(null); // State to store the single case study
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
-    useEffect(()=>{
+    useEffect(() => {
         loadScript("js/custom.js");
-    })
+
+        // Fetch single case study by ID
+        const fetchCaseStudyDetail = async () => {
+            try {
+                const data = await getCaseStudyById(id);
+                setCaseStudy(data);
+                console.log("Fetched Case Study Detail:", data); // Log the data to console
+            } catch (err) {
+                console.error("Error fetching case study detail:", err);
+                setError("Failed to load case study. Please try again later.");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        if (id) {
+            fetchCaseStudyDetail();
+        } else {
+            setLoading(false);
+            setError("No case study ID provided in the URL.");
+        }
+    }, [id]); // Re-run effect if ID changes
+
+    if (loading) {
+        return (
+            <div className="section-full p-t120 p-b90 bg-white text-center">
+                <div className="container">
+                    Loading case study...
+                </div>
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className="section-full p-t120 p-b90 bg-white text-center">
+                <div className="container">
+                    {error}
+                </div>
+            </div>
+        );
+    }
+
+    if (!caseStudy) {
+        return (
+            <div className="section-full p-t120 p-b90 bg-white text-center">
+                <div className="container">
+                    Case study not found.
+                </div>
+            </div>
+        );
+    }
 
     return (
         <>
-            <div className="section-full  p-t120 p-b90 bg-white">
+            <div className="section-full p-t120 p-b90 bg-white">
                 <div className="container">
                     {/* BLOG SECTION START */}
                     <div className="section-content">
@@ -24,63 +80,40 @@ function BlogDetailPage() {
                                     <div className="blog-post-single bg-white">
                                         <div className="wt-post-info">
                                             <div className="wt-post-media m-b30">
-                                                <JobZImage src="images/blog/blog-single/1.jpg" alt="" />
+                                                <img src={caseStudy.image_url || "images/blog/blog-single/1.jpg"} alt={caseStudy.title} />
                                             </div>
                                             <div className="wt-post-title ">
                                                 <div className="wt-post-meta-list">
-                                                    <div className="wt-list-content post-date">April 05, 2023</div>
-                                                    <div className="wt-list-content post-author">By Mark Petter</div>
+                                                    <div className="wt-list-content post-date">
+                                                        {new Date(caseStudy.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                                                    </div>
+                                                    <div className="wt-list-content post-author">
+                                                        By {caseStudy.client_name || "Unicx Team"}
+                                                    </div>
                                                 </div>
-                                                <h3 className="post-title">How to convince recruiters and get your dream job</h3>
+                                                <h3 className="post-title">{caseStudy.title}</h3>
                                             </div>
-                                            <div className="wt-post-discription">
-                                                <p>
-                                                    Please make sure you understand what rights you are claiming before you submit a DMCA takedown notice because it is a serious legal document. Consider whether you need legal advice. It's really important not to make false claims as this could have serious legal consequences.
-                                                </p>
-                                                <p>
-                                                    penatibus et magnis dis parturient montes, nascetur ridiculus mus. Integer tristique elit lobortis purus bibendum, quis dictum metus mattis. Phasellus posuere felis sed eros porttitor mattis. Curabitur massa magna, tempor in blandit id, porta in ligula. Aliquam laoreet nisl massa, at interdum mauris sollicitudin et.Harvel is a copyright protection platform for next-gen creators, crawling the web on a daily basis in order to find piracy links and copyright infringement of your content. I
-                                                </p>
-                                                <h4 className="twm-blog-s-title">About Business Network</h4>
-                                                <p>
-                                                    Phasellus enim magna, varius et commodo ut, ultricies vitae velit. Ut nulla tellus, eleifend euismod and pellentesque vel, sagittis vel justo. In libero urna, venenatis sit amet ornare non, suscipit nec risus. Sed consequat justo non mauris pretium at tempor justo sodales.
-                                                </p>
-                                                <div className="wt-post-discription">
-                                                    <blockquote>
-                                                        <p><span>"</span> A business consulting agency is involved in the planning, implementation,
-                                                            and education  of businesses.
-                                                        </p>
-                                                        <strong>Richard Anderson</strong>
-                                                    </blockquote>
+                                            <div className="wt-post-discription" dangerouslySetInnerHTML={{ __html: caseStudy.description }} />
+
+                                            {caseStudy.additional_details && (
+                                                <div className="wt-post-discription m-t30">
+                                                    <h4 className="twm-blog-s-title">Additional Details</h4>
+                                                    <div dangerouslySetInnerHTML={{ __html: caseStudy.additional_details }} />
                                                 </div>
-                                                <h4 className="twm-blog-s-title">Get Your Resume Done Right</h4>
-                                                <p>Phasellus enim magna, varius et commodo ut, ultricies vitae velit. Ut nulla tellus, eleifend euismod and pellentesque vel, sagittis vel justo. In libero urna, venenatis sit amet ornare non, suscipit nec risus. Sed consequat justo non mauris pretium at tempor justo sodales. </p>
-                                            </div>
-                                            <div className="post-single-list">
-                                                <ul className="description-list-2">
-                                                    <li>
-                                                        <i className="feather-check" />
-                                                        You need to create an account to find the best and preferred job.
-                                                    </li>
-                                                    <li>
-                                                        <i className="feather-check" />
-                                                        After creating the account, you have to apply for the desired job.
-                                                    </li>
-                                                    <li>
-                                                        <i className="feather-check" />
-                                                        After filling all the relevant information you have to upload your resume.
-                                                    </li>
-                                                </ul>
-                                            </div>
+                                            )}
+
                                             <div className="twm-posts-author">
                                                 <div className="twm-post-author-pic">
                                                     <JobZImage src="images/blog/post-author.jpg" alt="#" />
                                                 </div>
                                                 <div className="twm-post-author-content">
-                                                    <span>435 Posts Since 2018</span>
-                                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
+                                                    <span>435 Posts Since 2018</span> {/* This remains static */}
+                                                    <p>
+                                                        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
                                                         incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
                                                     </p>
-                                                    <strong>Rosalina William</strong>
+                                                    {/* Dynamically set author name here as well */}
+                                                    <strong>{caseStudy.client_name || "Rosalina William"}</strong>
                                                 </div>
                                             </div>
                                         </div>
@@ -124,13 +157,19 @@ function BlogDetailPage() {
                                     </div>
                                     <div className="clear" id="comment-list">
                                         <div className="comments-area" id="comments">
-                                            <h3 className="section-head-small mb-4">Comments</h3>
+
+
+                                            {/* <h3 className="section-head-small mb-4">Comments</h3> */}
+
+
                                             <div>
-                                                {/* COMMENT LIST START */}
-                                                <ol className="comment-list">
-                                                    <li className="comment">
+
+                                                
+                                                {/* COMMENT LIST START - Keeping static as per the requirement for comments*/}
+                                                {/* <ol className="comment-list">
+                                                    <li className="comment"> */}
                                                         {/* COMMENT BLOCK */}
-                                                        <div className="comment-body">
+                                                        {/* <div className="comment-body">
                                                             <div className="comment-author">
                                                                 <JobZImage className="avatar photo" src="images/blog/comment/pic1.jpg" alt="" />
                                                                 <div className="comment-meta">
@@ -148,9 +187,9 @@ function BlogDetailPage() {
                                                             </div>
                                                         </div>
                                                     </li>
-                                                    <li className="comment">
+                                                    <li className="comment"> */}
                                                         {/* COMMENT BLOCK */}
-                                                        <div className="comment-body">
+                                                        {/* <div className="comment-body">
                                                             <div className="comment-author">
                                                                 <JobZImage className="avatar photo" src="images/blog/comment/pic2.jpg" alt="" />
                                                                 <div className="comment-meta">
@@ -167,9 +206,10 @@ function BlogDetailPage() {
                                                                 </p>
                                                             </div>
                                                         </div>
-                                                        {/* SUB COMMENT BLOCK */}
                                                     </li>
-                                                </ol>
+                                                </ol> */}
+
+
                                                 {/* COMMENT LIST END */}
                                                 {/* LEAVE A REPLY START */}
                                                 <div className="comment-respond m-t30" id="respond">
@@ -182,11 +222,11 @@ function BlogDetailPage() {
                                                         <div className="row">
                                                             <div className="comment-form-author col-md-6 mb-3">
                                                                 <label>Your Name* <span className="required">*</span></label>
-                                                                <input className="form-control" type="text"name="user-comment" placeholder="Your Name*" id="author" />
+                                                                <input className="form-control" type="text" name="user-comment" placeholder="Your Name*" id="author" />
                                                             </div>
                                                             <div className="comment-form-email col-md-6 mb-3">
                                                                 <label>Your Email* <span className="required">*</span></label>
-                                                                <input className="form-control" type="text"name="email" placeholder="Your Email*" />
+                                                                <input className="form-control" type="text" name="email" placeholder="Your Email*" />
                                                             </div>
                                                             <div className="comment-form-comment col-md-12 mb-4">
                                                                 <label>Message*</label>
@@ -212,7 +252,7 @@ function BlogDetailPage() {
                 </div>
             </div>
         </>
-    )
+    );
 }
 
 export default BlogDetailPage;

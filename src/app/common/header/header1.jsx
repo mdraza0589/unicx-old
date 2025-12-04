@@ -4,7 +4,8 @@ import { publicUser } from "../../../globals/route-names";
 import { useState, useEffect } from "react";
 import { getCategories, getSubCategories, getSubSubCategories } from "../../../api";
 import TrademarkSearch from "../../pannels/public-user/components/pages/TrademarkSearch";
-
+import { FcCallback } from "react-icons/fc";
+import { RiArrowDropDownLine } from "react-icons/ri";
 function Header1({ _config }) {
     const [menuActive, setMenuActive] = useState(false);
     const [categories, setCategories] = useState([]);
@@ -52,7 +53,7 @@ function Header1({ _config }) {
                             <div className="logo-header">
                                 <div className="logo-header-inner logo-header-one">
                                     <NavLink to={publicUser.HOME1}>
-                                        <JobZImage src="images/Logo_UniCX_Animation.gif" alt="" />
+                                        <JobZImage src="images/UniCX-logo.gif" alt="" />
                                     </NavLink>
                                 </div>
                             </div>
@@ -79,16 +80,20 @@ function Header1({ _config }) {
                                             const categorySubs = getSubsForCategory(category.id);
                                             return (
                                                 <li key={`cat-${category.id}`} className={categorySubs.length > 0 ? "has-child" : ""}>
-                                                    <a href="/">{category.name}</a>
+                                                    <a>{category.name}</a>
                                                     {categorySubs.length > 0 && (
                                                         <ul className="sub-menu">
                                                             {categorySubs.map((sub) => {
                                                                 const subSubs = getSubSubsForSubCategory(sub.id);
                                                                 return (
                                                                     <li key={`sub-${sub.id}`} className={subSubs.length > 0 ? "has-child" : ""}>
-                                                                        <NavLink to={`/category/${category.id}/subcategory/${sub.id}`}>
+                                                                        <NavLink>
                                                                             {sub.name}
                                                                         </NavLink>
+                                                                        {/* if we need to make this ancher clickable then this below path will apply on Navlink */}
+                                                                        {/* <NavLink to={`/category/${category.id}/subcategory/${sub.id}`}>
+                                                                            {sub.name}
+                                                                        </NavLink> */}
                                                                         {subSubs.length > 0 && (
                                                                             <ul className="sub-menu">
                                                                                 {subSubs.map((subsub) => (
@@ -111,11 +116,13 @@ function Header1({ _config }) {
 
                                         {/* MORE Dropdown Menu */}
                                         <li className="dropdown">
-                                            <a href="#">More</a>
+                                            <a href="#"><RiArrowDropDownLine style={{ fontSize: '2rem' }} /></a>
                                             <ul className="dropdown-menu">
                                                 <li><NavLink to={publicUser.pages.ABOUT}>About</NavLink></li>
                                                 <li><NavLink to={publicUser.HOME2}>Home-2</NavLink></li>
-                                                <li><NavLink to={publicUser.HOME3}>Home-3</NavLink></li>
+                                                <li><NavLink to={publicUser.pages.CONTACT}>Contact Us</NavLink></li>
+                                                <li><NavLink to={publicUser.pages.CALCULATOR}>Calculators</NavLink></li>
+                                                <li><NavLink to={publicUser.pages.BLOG}>Blog</NavLink></li>
                                             </ul>
                                         </li>
                                     </ul>
@@ -141,9 +148,9 @@ function Header1({ _config }) {
                                 <div className="extra-cell">
                                     <div className="header-nav-btn-section">
                                         <div className="twm-nav-btn-left">
-                                            <a className="twm-nav-sign-up" data-bs-toggle="modal" href="#sign_up_popup" role="button">
-                                                <i className="feather-log-in" /> Sign Up
-                                            </a>
+                                            <div className="twm-nav-sign-up">
+                                                <FcCallback className="font-icon-contact" /> <NavLink style={{textDecoration:'none'}} to={publicUser.pages.CONTACT}>Contact-us</NavLink>
+                                            </div>
                                         </div>
                                         <div className="twm-nav-btn-right">
                                             <a className="twm-nav-post-a-job" data-bs-toggle="modal" href="#sign_up_popup2" role="button">

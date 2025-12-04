@@ -39,16 +39,21 @@ export const publicUser = {
         DETAIL2: "/emp-detail/2"
     },
     pages: {
-        ABOUT:          "/about-us",
-        PRICING:        "/pricing",
-        ERROR404:       "/error404",
-        FAQ:            "/faq",
-        CONTACT:        "/contact-us",
-        MAINTENANCE:    "/under-maintenance",
-        COMING:         "/coming-soon",
-        LOGIN:          "/login",
-        AFTER_LOGIN:    "/after-login",
-        ICONS:          "/icons"
+        ABOUT: "/about-us",
+        PRICING: "/pricing",
+        ERROR404: "/error404",
+        FAQ: "/faq",
+        CONTACT: "/contact-us",
+        MAINTENANCE: "/under-maintenance",
+        COMING: "/coming-soon",
+        LOGIN: "/login",
+        AFTER_LOGIN: "/after-login",
+        ICONS: "/icons",
+        TestPage1: "/testPage1",
+        TestPage2: "/testPage2",
+        TestPage3: "/testPage3",
+        TestPage4: "/testPage4",
+        TestPage5: "/testPage5",
     },
     candidate: {
         GRID: "/can-grid",
@@ -66,30 +71,30 @@ export const publicUser = {
 }
 
 export const candidate = {
-    INITIAL:        "/",
-    DASHBOARD:      "/dashboard",
-    PROFILE:        "/profile",
-    APPLIED_JOBS:   "/applied-jobs",
-    RESUME:         "/my-resume",
-    SAVED_JOBS:     "/saved-jobs",
-    CV_MANAGER:     "/cv-manager",
-    ALERTS:         "/job-alerts",
-    CHANGE_PASSWORD:"/change-password",
-    CHAT:           "/chat"
+    INITIAL: "/",
+    DASHBOARD: "/dashboard",
+    PROFILE: "/profile",
+    APPLIED_JOBS: "/applied-jobs",
+    RESUME: "/my-resume",
+    SAVED_JOBS: "/saved-jobs",
+    CV_MANAGER: "/cv-manager",
+    ALERTS: "/job-alerts",
+    CHANGE_PASSWORD: "/change-password",
+    CHAT: "/chat"
 }
 
 export const employer = {
-    INITIAL:        "/",
-    DASHBOARD:      "/dashboard",
-    PROFILE:        "/profile",
-    POST_A_JOB:     "/post-a-job",
-    MANAGE_JOBS:    "/manage-jobs",
-    CANDIDATES:     "/candidates-list",
-    BOOKMARKS:      "/bookmarked-resumes",
-    PACKAGES:       "/packages",
-    MESSAGES1:      "/messages-style-1",
-    MESSAGES2:      "/messages-style-2",
-    RESUME_ALERTS:  "/resume-alerts"
+    INITIAL: "/",
+    DASHBOARD: "/dashboard",
+    PROFILE: "/profile",
+    POST_A_JOB: "/post-a-job",
+    MANAGE_JOBS: "/manage-jobs",
+    CANDIDATES: "/candidates-list",
+    BOOKMARKS: "/bookmarked-resumes",
+    PACKAGES: "/packages",
+    MESSAGES1: "/messages-style-1",
+    MESSAGES2: "/messages-style-2",
+    RESUME_ALERTS: "/resume-alerts"
 }
 
 export function pubRoute(_route) {
